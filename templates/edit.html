@@ -1,0 +1,21 @@
+{% extends 'index.html' %}
+{%block title%}Editing {{filename}} {% endblock %}
+
+
+{% block content%}
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}
+            {{message}}
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+
+<form method="post">
+    <textarea name="content" required>{{ content }}</textarea>
+    <button type="submit">Update File</button>
+</form>
+
+
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'index.html' %}
+
+{% block title %}Post Creation{% endblock %}
+
+{% block content %}
+    <form method="post" action="#">
+        <input type="text" placeholder="File name"  name="title">
+        <textarea name="content" placeholder="Write your post......"></textarea>
+        <label for="ext">Format:</label>
+        <select id="ext" name="ext">
+            <option value=".txt" selected>Plain Text (.txt)</option>
+            <option value=".md">Markdown (.md)</option>
+        </select>
+        <button type="submit">Publish Post</button>
+    </form>
+{% endblock %}

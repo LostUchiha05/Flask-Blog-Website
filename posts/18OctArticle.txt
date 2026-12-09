@@ -1,0 +1,89 @@
+================================================================================
+PERSONAL BLOG ARCHIVE — FILESYSTEM & BACKEND ENGINEERING NOTES
+File: 19NovLongArticle.txt
+Date: 19 November 2026
+Topic: Designing a Filesystem-Backed Blog in Python & Flask
+================================================================================
+
+[01] OVERVIEW & WHY A FILESYSTEM BLOG WORKS WELL
+--------------------------------------------------------------------------------
+When building a personal blog or technical notes viewer, starting with a
+filesystem-backed approach keeps the architecture transparent and easy to
+inspect. Every post lives as an ordinary .txt or .md file inside a dedicated
+directory (such as D:/achu/Python/PersonalBlog/posts/). You do not have to
+configure database migrations or ORM models on day one just to verify routing,
+path handling, encoding, and template rendering.
+
+A flat-file setup makes version control straightforward: you can add, edit,
+rename, or delete posts directly in your editor or via command-line scripts,
+and every change immediately reflects on disk. For small-to-medium personal
+collections, reading files with pathlib.Path or with open(..., encoding="utf-8")
+is fast, predictable, and easy to debug.
+
+Key advantages of starting with local files:
+  * Zero external database setup required to test routes and templates.
+  * Human-readable source files that are trivial to back up or copy.
+  * Clear separation between raw content on disk and HTML presentation in Jinja2.
+  * Natural stepping stone toward adding frontmatter metadata, search, or a DB
+    later if your post count grows into the hundreds or thousands.
+
+[02] REQUEST LIFECYCLE & APPLICATION CONTEXT IN FLASK
+--------------------------------------------------------------------------------
+One of the most common early stumbling blocks in Flask is calling functions
+that depend on the current application or request outside an active context.
+Functions like render_template() look up template folders, configuration values,
+and Jinja extensions through Flask's context stack.
+
+When a browser requests a URL such as /article/19NovLongArticle.txt:
+  1. Werkzeug matches the incoming URL path to a registered @app.route(...)
+     view function and extracts dynamic path parameters like <filename>.
+  2. Flask pushes both an application context and a request context for that
+     single HTTP request.
+  3. Your view function validates the filename, reads the file safely from the
+     target folder, and passes context variables into render_template().
+  4. Jinja2 renders the HTML template and returns a Response object to the
+     client, after which the request context is popped.
+
+If you call a helper function that invokes render_template() at import time or
+outside a route without `with app.app_context():`, Flask raises a
+RuntimeError because no application context is active on the stack.
+
+[03] PATH SAFETY & FILE RESOLUTION RULES
+--------------------------------------------------------------------------------
+Whenever a URL parameter becomes part of a file path, input sanitization is
+essential. Even in a local project, treating user-supplied filenames carefully
+prevents accidental directory escapes or unexpected file reads.
+
+Practical habits for reading post files:
+  * Anchor every lookup to a single designated root folder (FOLDER_NAME).
+  * Normalize or isolate the base filename with Path(filename).name so "../"
+    segments cannot climb out of the posts directory.
+  * Verify both file existence (.exists()) and that the target is a regular
+    file (.is_file()) rather than a subfolder.
+  * Return a clear 404 response when a requested article does not exist.
+  * Always specify encoding="utf-8" when opening text or Markdown files so
+    special punctuation, symbols, and international characters decode reliably.
+
+[04] RENDERING STRATEGIES: CODE BLOCK VS. FORMATTED VIEW
+--------------------------------------------------------------------------------
+Depending on what your route is meant to show, you can format the file string
+in different ways before passing it to index.html:
+
+  Mode A — Raw Code Block (<pre><code>{{ content }}</code></pre>)
+  ---------------------------------------------------------------
+  Best for .txt files, logs, code snippets, or inspecting raw Markdown
+  syntax. Line breaks, spacing, and special characters stay intact, and Jinja2
+  escapes HTML characters automatically so stray tags do not break the page.
+
+  Mode B — Converted Markdown HTML (<div>{{ html_content | safe }}</div>)
+  ---------------------------------------------------------------------
+  Best when you want headings, lists, blockquotes, tables, and inline styling
+  to render as rich HTML elements. Convert the raw Markdown string in Python
+  first, then pass the resulting HTML string to the template.
+
+  Mode C — Computed Metadata + Content
+  ------------------------------------
+  Before rendering, compute helpful summary fields in Python:
+    - Character count: len(text)
+    - Word count: len(text.split())
+    - Line count: len(text.splitlines)
