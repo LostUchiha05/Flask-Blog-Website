@@ -214,3 +214,54 @@ body{
     margin-bottom: 10px;
 }
 /* Login.html */
+
+.login{
+    width: 320px;
+    padding: 40px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin: 10px auto;
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), 
+    box-shadow 0.4s ease, 
+    border-color 0.4s ease;
+}
+
+.login:hover {
+    transform: translateY(-5px); /* Lifts the box up */
+    border-color: rgba(255, 255, 255, 0.4); /* Sharpens the edge */
+    box-shadow: 0 20px 40px 0 rgba(0, 0, 0, 0.3); /* Deepens the shadow */
+}
+
+.login form{
+    display: flex;
+    flex-direction: column;
+    justify-self: center;
+    margin-top: 20px;
+}
+.login input{
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: transparent;
+    border: 1px solid white;
+    border-radius: 2rem;
+    color: green;
+}
+.login .submit{
+    color: beige;
+    width: 150px;
+    margin: 30px auto;
+}
+
+.login .submit:hover{
+    background-color: green;
+    color: black;
+    border: black;
+}
