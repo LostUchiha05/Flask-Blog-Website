@@ -53,9 +53,9 @@ def view_file(filename):
         if path.suffix.lower() == '.md':
             stringOfMarkdown = markdown.markdown(data,extensions=['markdown.extensions.attr_list','markdown.extensions.codehilite','markdown.extensions.fenced_code'])
         else:
-            return render_template('txtread.html', stringOfMarkdown = data)
+            return render_template('txtread.html', stringOfMarkdown = data,filename = candidate.name)
 
-    return render_template("file.html",stringOfMarkdown = stringOfMarkdown)
+    return render_template("file.html",stringOfMarkdown = stringOfMarkdown,filename = candidate.name)
 
 @app.route("/login",methods = ["POST","GET"])
 def login():
