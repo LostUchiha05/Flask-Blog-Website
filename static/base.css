@@ -8,6 +8,7 @@ body{
     min-height: 100vh;
 
 }
+/* Index1 and Index2.html  */
 .Main{
     display: flex;
     margin-left: auto;
@@ -70,4 +71,29 @@ body{
     border: 1px solid black;
     padding: 15px;
     border-radius: 2rem;
+}
+
+
+/* txtread.html */
+
+.ViewPost{
+    min-height: 70vh;
+    background-color: white;
+    border-radius: 2rem;
+}
+.ViewPost pre{
+    font-size: 30px;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.ViewPost hr{
+    width: 50%;
+    margin: 0 auto;
+    height: 4px;
+    background-color: green;
+}
+.ViewPost .heading{
+    font-size: 50px;
+    text-align: center;
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    margin-bottom: 10px;
 }
