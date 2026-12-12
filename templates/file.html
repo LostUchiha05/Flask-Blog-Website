@@ -2,6 +2,9 @@
 
 {% block content %}
 
-{{stringOfMarkdown|safe}}
-
+<div class="post-content">
+    <h1 class="file-heading">{{filename}}</h1>
+    <hr class="sepration">
+    {{ stringOfMarkdown|safe }}
+</div>
 {% endblock %}

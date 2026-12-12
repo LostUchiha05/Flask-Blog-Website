@@ -5,17 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %} Home {% endblock %}</title>
     <script src="https://kit.fontawesome.com/f3e9ed7a80.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="../static/base.css">
 </head>
 <body>
     <div class="container">
-        <div class="Profile">
-            <a href="{{url_for('login')}}"><i>P</i></a>
+        <div class="heading">
+            <h1>Posts</h1>
+            <a href="{{url_for('login')}}"><i class="fa-solid fa-user" style="color: rgb(0, 0, 0);"></i></a>
         </div>
-
-        <div class="main">
+    <div class="Main">
+        <div class="main2">
             {% block content %}
             {% endblock %}
         </div>
+        {% if session["user"] == "Aman" %}
+        <div class="end">
+            <a href="{{ url_for('create_post') }}"><button class="New_post">Add New Post</button></a>
+            <a href=" {{url_for('logout')}} "><button class="Logout">Logout</button></a>
+        </div>
+        {% endif %}
+    </div>
+
     </div>
 </body>
 </html>

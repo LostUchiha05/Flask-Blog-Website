@@ -265,3 +265,61 @@ body{
     color: black;
     border: black;
 }
+
+/* create_post */
+.main-post-create{
+    min-height: fit-content;
+    border: 1px solid white;
+
+    border-radius: 2rem;
+}
+.main-post-create form{
+    display: flex;
+    flex-direction: column;
+}
+.main-post-create input{
+    height: 25px;
+    margin-left: 20px;
+    margin-top: 20px;
+    border-radius: 2rem;
+    background-color: #222;
+    border: 1px solid springgreen;
+    padding: 20px;
+    max-width: fit-content;
+    color: #f4f4f4;
+}
+.main-post-create textarea{
+    margin-left: 20px;
+    margin-top: 20px;
+    min-width: 100vh;
+    max-width: 1113px;
+    width: fit-content;
+    min-height: 40vh;
+    padding: 20px;
+    border-radius: 2rem;
+    margin-bottom: 20px;
+}
+.main-post-create .heading-form{
+    display: flex;
+}
+#ext{
+    max-width: fit-content;
+    max-height: fit-content;
+    padding: 12px;
+    border-radius: 2rem;
+    margin: 20px 10px 0 10px;
+    background-color: #222;
+    color: whitesmoke;
+    border: 1px solid springgreen;
+}
+.heading-form button{
+    max-width: fit-content;
+    max-height: fit-content;
+    padding: 12px;
+    border-radius: 2rem;
+    margin: 20px 20px 0 0;
+    background-color: #222;
+    color: whitesmoke;
+    border: 1px solid springgreen;
+}
+/* edit.html */
